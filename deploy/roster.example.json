@@ -1,0 +1,5 @@
+{
+  "planner-demo": { "company": "demo-company", "role": "planner" },
+  "driver-demo": { "company": "demo-company", "role": "driver" },
+  "other-company": { "company": "other-company", "role": "planner" }
+}

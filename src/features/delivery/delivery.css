@@ -1,0 +1,20 @@
+.delivery-visit {
+  margin-block: 14px;
+  padding: 10px;
+  border: 1px solid var(--border, #dee7e2);
+  border-radius: 10px;
+}
+
+.delivery-visit > .section-heading {
+  align-items: center;
+  gap: 8px;
+}
+
+.delivery-visit h3 {
+  overflow-wrap: anywhere;
+}
+
+.delivery-visit > .delivery-edit {
+  border-left: 3px solid var(--lot-color);
+  padding-left: 10px;
+}

@@ -1,0 +1,120 @@
+.dialog {
+  width: min(900px, calc(100vw - 28px));
+}
+.actions,
+.summary,
+.rowHeading {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.actions {
+  margin-bottom: 16px;
+}
+.file {
+  display: grid;
+  gap: 4px;
+  font-size: 12px;
+  font-weight: 650;
+  max-width: 100%;
+}
+.file input {
+  max-width: 100%;
+}
+.summary {
+  background: #eef4ec;
+  padding: 10px 12px;
+  border-radius: 8px;
+  font-size: 13px;
+  margin: 12px 0;
+}
+.summary span {
+  flex: 1 1 110px;
+}
+.reviewFilter {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  margin-bottom: 8px;
+}
+.reviewFilter input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--forest);
+}
+.rows {
+  display: grid;
+  gap: 8px;
+}
+.row {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px;
+  overflow-wrap: anywhere;
+  font-size: 13px;
+}
+.rowHeading {
+  justify-content: space-between;
+}
+.row p,
+.row ul {
+  margin: 6px 0;
+}
+.row ul {
+  padding-left: 18px;
+}
+.row small,
+.row summary {
+  color: #58685d;
+}
+.row details,
+.row button {
+  margin-top: 7px;
+}
+.row summary {
+  cursor: pointer;
+}
+.pending,
+.ready {
+  border-radius: 6px;
+  padding: 3px 7px;
+  font-size: 11px;
+}
+.pending {
+  background: #fff1d8;
+  color: #765019;
+}
+.ready {
+  background: #e9f4e9;
+  color: #24543d;
+}
+.source {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(140px, 100%), 1fr));
+  gap: 8px;
+  margin: 7px 0;
+}
+.source dt {
+  font-weight: 650;
+}
+.source dd {
+  margin: 0;
+}
+
+.packingRow {
+  display: grid;
+  gap: 5px;
+}
+
+.reviewCheck {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+.reviewCheck input[type="checkbox"] {
+  min-height: 20px;
+  min-width: 20px;
+  accent-color: #235f62;
+}

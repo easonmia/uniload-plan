@@ -1,0 +1,41 @@
+{
+	admin 127.0.0.1:{$LOADPLAN_ADMIN_PORT:2019}
+	default_bind {$LOADPLAN_BIND:0.0.0.0}
+	http_port {$LOADPLAN_HTTP_PORT:80}
+	persist_config off
+	skip_install_trust
+}
+
+{$LOADPLAN_SITE} {
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options "nosniff"
+		Referrer-Policy "no-referrer"
+		Permissions-Policy "camera=(), microphone=(), geolocation=()"
+		X-Robots-Tag "noindex, nofollow"
+		Cache-Control "private, no-store"
+		Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; worker-src 'self' blob:; connect-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'"
+	}
+
+	basic_auth argon2id "LOADPLAN Team" {
+		import {$LOADPLAN_AUTH_FILE}
+	}
+
+	encode zstd gzip
+
+	handle /api/* {
+		request_body {
+			max_size 20000000
+		}
+		reverse_proxy 127.0.0.1:{$LOADPLAN_API_PORT:5190} {
+			header_up X-Loadplan-User {http.auth.user.id}
+			header_up X-Loadplan-Proxy {$LOADPLAN_PROXY_TOKEN}
+			header_up -Authorization
+		}
+	}
+
+	handle {
+		root * {$LOADPLAN_WEB_ROOT}
+		file_server
+	}
+}

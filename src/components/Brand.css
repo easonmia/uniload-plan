@@ -1,0 +1,53 @@
+.uniload-brand {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  gap: 10px;
+  color: #173e34;
+  text-align: left;
+  line-height: 1.1;
+  letter-spacing: -0.6px;
+  white-space: nowrap;
+}
+
+.uniload-brand > img {
+  flex-shrink: 0;
+}
+
+.uniload-wordmark {
+  display: grid;
+  gap: 4px;
+  font-size: 24px;
+}
+
+.uniload-wordmark strong {
+  font-weight: 750;
+}
+
+.uniload-plan {
+  font-weight: 400;
+}
+
+.uniload-brand .uniload-wordmark > small {
+  display: block;
+  margin: 0;
+  color: inherit;
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: 0.4px;
+}
+
+.uniload-brand-inverse {
+  color: #f6f4ec;
+}
+
+.uniload-brand-inverse > img {
+  filter: brightness(0) invert(1);
+}
+
+@media (max-width: 600px) {
+  .uniload-brand { gap: 7px; }
+  .uniload-brand > img { width: 29px; height: 29px; }
+  .uniload-wordmark { font-size: 20px; gap: 3px; }
+  .uniload-brand .uniload-wordmark > small { font-size: 8px; }
+}

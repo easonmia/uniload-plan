@@ -1,0 +1,5 @@
+export function randomId() {
+  // The LAN preview uses HTTP, where randomUUID can be unavailable.
+  const bytes = crypto.getRandomValues(new Uint8Array(16));
+  return Array.from(bytes, (byte) => byte.toString(16).padStart(2, "0")).join("");
+}

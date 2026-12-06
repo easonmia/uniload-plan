@@ -1,0 +1,17 @@
+.loading-alarm {
+  position: fixed;
+  inset-inline-end: 1rem;
+  bottom: 5rem;
+  z-index: 25;
+  width: min(23rem, calc(100vw - 2rem));
+  box-sizing: border-box;
+  padding: 1rem;
+  border: 1px solid #a86210;
+  border-radius: .75rem;
+  background: #fffbef;
+  color: #493213;
+  box-shadow: 0 4px 18px #0002;
+}
+.loading-alarm strong { padding-inline-end: 2rem; }
+.loading-alarm button { margin-inline-end: .4rem; }
+.loading-alarm .loading-alarm-close { position: absolute; inset-inline-end: .5rem; top: .5rem; }

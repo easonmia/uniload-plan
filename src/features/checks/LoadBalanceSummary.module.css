@@ -1,0 +1,32 @@
+.summary {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 12px;
+  margin: 8px 0;
+  font-size: 12px;
+}
+.summary header {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+}
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin: 8px 0 4px;
+}
+.metrics dd {
+  margin: 2px 0 0;
+  font-weight: 700;
+}
+.summary p {
+  margin: 4px 0;
+}
+.summary label {
+  max-width: 200px;
+  margin: 8px 0;
+}
+.above {
+  color: #a14e17;
+}

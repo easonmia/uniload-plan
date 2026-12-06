@@ -1,0 +1,99 @@
+.team-toolbar,
+.team-actions,
+.team-portal-header,
+.team-portal-header > div:first-child {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.team-toolbar {
+  background: #eff5ed;
+  border-bottom: 1px solid var(--border);
+  padding: 8px 18px;
+  flex-wrap: wrap;
+}
+
+.team-toolbar > span {
+  flex: 1 1 220px;
+  font-size: 13px;
+}
+
+.team-toolbar button, .team-actions button, .team-actions select {
+  min-height: 40px;
+}
+
+.team-entry, .driver-portal {
+  min-height: 100dvh;
+  background: #f1f4ee;
+}
+
+.team-portal-header {
+  justify-content: space-between;
+  min-height: 62px;
+  padding: 12px clamp(12px, 4vw, 36px);
+  background: #143e35;
+  color: white;
+}
+
+.team-portal-header small {
+  overflow-wrap: anywhere;
+}
+
+.team-surface {
+  width: min(900px, calc(100% - 24px));
+  margin: 20px auto;
+  padding: clamp(12px, 3vw, 24px);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: white;
+}
+
+.team-surface h1 {
+  padding-bottom: 10px;
+}
+
+.team-actions {
+  flex-wrap: wrap;
+  margin: 6px 0 12px;
+}
+
+.team-actions select {
+  max-width: 100%;
+}
+
+.driver-portal-manifest {
+  display: grid;
+  gap: 16px;
+  overflow-wrap: anywhere;
+}
+
+.driver-order + .driver-order {
+  border-top: 1px solid var(--border);
+  padding-top: 8px;
+}
+
+.team-publication {
+  background: #edf5ef;
+  padding: 12px;
+  border-radius: 8px;
+  display: grid;
+  gap: 6px;
+}
+
+@media print {
+  .driver-portal {
+    background: white;
+    min-height: 0;
+  }
+  .driver-portal .team-portal-header, .driver-portal .team-actions {
+    display: none;
+  }
+  .driver-portal .team-surface {
+    width: 100%;
+    padding: 0;
+    border: none;
+    margin: 0;
+  }
+  .driver-portal-manifest li { break-inside: avoid; }
+}

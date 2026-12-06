@@ -1,0 +1,135 @@
+.row {
+  position: relative;
+  display: flex;
+  padding: 18px 12px;
+  border-bottom: 1px solid var(--border);
+  min-width: 0;
+  text-align: left;
+}
+.selected {
+  background: #eef3e8;
+  box-shadow: inset 3px 0 var(--forest);
+  border-radius: 6px;
+}
+.hidden {
+  opacity: 0.6;
+}
+.select {
+  display: flex;
+  flex: 1;
+  gap: 18px;
+  min-width: 0;
+  padding: 0 0 0 2px;
+  text-align: left;
+  align-items: center;
+  justify-content: flex-start;
+}
+.select > :first-child {
+  width: 70px;
+  height: 65px;
+  flex-shrink: 0;
+}
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+  width: 100%;
+  padding-right: 4px;
+}
+.identity {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+}
+.status {
+  font-size: 11px;
+  padding: 3px 7px;
+  border-radius: 5px;
+}
+.loaded {
+  background: #dceee9;
+  color: #225952;
+}
+.staged {
+  background: #fff1da;
+  color: #995804;
+}
+.unloaded {
+  background: #edf0e9;
+  color: #687363;
+}
+.name {
+  font-size: 16px;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+.order {
+  color: #647166;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+.dimensions {
+  font-size: 13px;
+  color: #4b5b50;
+  line-height: 1.5;
+}
+.weight {
+  font-size: 14px;
+  line-height: 1.4;
+}
+.weight > span {
+  font-size: 12px;
+  color: #6d796b;
+}
+.actions {
+  display: grid;
+  grid-template-columns: 30px 30px;
+  align-content: start;
+  gap: 5px;
+  flex-shrink: 0;
+}
+.actions > button {
+  min-height: 32px;
+  border-radius: 4px;
+  padding: 4px;
+}
+.actions > button:hover {
+  background: #e6eddf;
+}
+.actions > .details,
+.actions > .locate {
+  grid-column: 1 / -1;
+  font-size: 12px;
+  text-decoration: underline;
+  color: var(--forest);
+  gap: 0;
+}
+.grip {
+  touch-action: none;
+  cursor: grab;
+}
+@media (max-width: 600px) {
+  .row {
+    padding: 16px 7px;
+  }
+  .select {
+    gap: 10px;
+  }
+  .select > :first-child {
+    width: 42px;
+    height: 48px;
+  }
+  .name {
+    font-size: 14px;
+  }
+  .dimensions,
+  .order {
+    font-size: 12px;
+  }
+  .actions {
+    grid-template-columns: 28px 28px;
+  }
+}
