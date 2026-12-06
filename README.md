@@ -6,6 +6,8 @@ UniLoad Plan helps dispatch planners turn building-material orders into a visual
 
 The project owner defined the warehouse workflow, supplied packing and delivery constraints, and iterated the desktop and mobile interaction. AI-assisted development supported implementation, documentation and testing. See the [engineering walkthrough](docs/engineering-walkthrough.md) for the evidence and verification limits.
 
+To reproduce how two planners can save safely, start with the [workspace revision case study](docs/case-studies/workspace-revision.md). It links the runnable team demo, the C# API sample and the GitHub Actions checks.
+
 **English** · [简体中文](README.zh-CN.md) · [Customer quick start](docs/tutorial/README.md) · [Screenshots](#screenshots) · [Warehouse pilot](docs/pilot/README.md) · [Team deployment](deploy/README.md) · [Documentation](docs/README.md)
 
 A responsive 3D loading planner for building-material deliveries, built with React, TypeScript and Three.js. English is the default. Switch to 中文 in the header.

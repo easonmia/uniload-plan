@@ -5,6 +5,8 @@ dist-server/
 *.tsbuildinfo
 output/
 career-private/
+/examples/workspace-revision-dotnet/**/bin/
+/examples/workspace-revision-dotnet/**/obj/
 .DS_Store
 coverage/
 *.log

@@ -126,6 +126,35 @@ it("opens a database backup and restores a workspace as a new revision", async (
   }
 });
 
+it("keeps the winning planner's title after another planner submits a stale edit", async () => {
+  const plan = { ...createSeed(), title: "Conflict rehearsal" };
+  const workspace = {
+    schema: 1, activeId: "conflict-demo",
+    projects: [{ id: "conflict-demo", folder: "", plan }],
+  };
+  const placed = await api("workspace", "yard-a", "PUT", { revision: 0, workspace });
+  expect(placed.status).toBe(200);
+
+  const a = await (await api("workspace", "yard-a")).json();
+  const b = await (await api("workspace", "yard-b")).json();
+  expect(a).toEqual(b);
+  expect(a.revision).toBe(1);
+
+  const edit = (title: string) => ({
+    ...workspace, projects: [{ ...workspace.projects[0], plan: { ...plan, title } }],
+  });
+  const morning = edit("Morning load");
+  const saveA = await api("workspace", "yard-a", "PUT", { revision: a.revision, workspace: morning });
+  expect(saveA.status).toBe(200);
+  expect(await saveA.json()).toEqual({ revision: 2 });
+
+  const saveB = await api("workspace", "yard-b", "PUT", {
+    revision: b.revision, workspace: edit("Afternoon load"),
+  });
+  expect(saveB.status).toBe(409);
+  expect(await (await api("workspace", "yard-a")).json()).toEqual({ revision: 2, workspace: morning });
+});
+
 it("rejects publication when a loaded pack extends past the deck", async () => {
   const plan = createSeed();
   plan.cargo[0].x = plan.vehicle.width;
