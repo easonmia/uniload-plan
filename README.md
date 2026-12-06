@@ -2,6 +2,8 @@
 
 UniLoad Plan helps dispatch planners turn building-material orders into a visual truck-loading plan and review what can be unloaded at each delivery stop. It is a working web prototype for warehouse and driver handoff.
 
+**CI passed** · Node tests, both web builds, and the C# HTTP checks. [Verified run for `dabbea1`](https://github.com/easonmia/uniload-plan/actions/runs/47688242320)
+
 ![Local browser rehearsal showing grouped delivery stops with fictional orders](docs/screenshots/16-grouped-stops.jpg)
 
 The project owner defined the warehouse workflow, supplied packing and delivery constraints, and iterated the desktop and mobile interaction. AI-assisted development supported implementation, documentation and testing. See the [engineering walkthrough](docs/engineering-walkthrough.md) for the evidence and verification limits.

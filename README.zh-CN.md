@@ -4,6 +4,8 @@ UniLoad Plan 帮助建材配送计划员将订单整理为 3D 装车方案，并
 
 [双计划员保存案例](docs/case-studies/workspace-revision.zh-CN.md)用同一个故障场景串联了本地团队演示、C# 小样和 GitHub Actions 验证。
 
+**自动检查已通过** · Node 测试、本机版和团队版构建，以及 C# HTTP 测试。[提交 `dabbea1` 的通过记录](https://github.com/easonmia/uniload-plan/actions/runs/47688242320)
+
 界面采用已确认的 UniLoad Plan 名称、U 形货箱标志及 UNIME 署名。页眉、司机端和打印清单共用 `src/components/Brand.tsx`，标志位于 `public/brand`。 [桌面效果](docs/screenshots/22-uniload-desktop.jpg) · [390 px 手机效果](docs/screenshots/23-uniload-mobile.jpg)
 
 [English](README.md) · **简体中文** · [客户入门教程](docs/tutorial/README.zh-CN.md) · [界面截图](#界面截图) · [仓库试点](docs/pilot/README.zh-CN.md) · [团队部署](deploy/README.zh-CN.md) · [文档目录](docs/README.md)

@@ -19,6 +19,8 @@ The table records a local HTTP rehearsal on 6 December 2026 with two fictional s
 2. [ASP.NET Core equivalent](../../examples/workspace-revision-dotnet/README.md). Run real HTTP checks for a stale save, invalid input and simultaneous requests. The C# sample uses a single-process lock. The Node server uses a SQLite statement constrained by company and revision.
 3. [GitHub Actions workflow](../../.github/workflows/verify.yml). The Node job installs locked dependencies, runs the tests, and builds the local and team targets. A separate job runs the C# HTTP checks. Once the commit appears on GitHub, select **Actions → Verify portfolio examples** and match the run to the commit under review.
 
+The [first successful CI run](https://github.com/easonmia/uniload-plan/actions/runs/47688242320) verified commit `dabbea1`. Both the Node tests and builds job and the .NET HTTP checks job passed.
+
 ## Trace the implementation
 
 - [Team app](../../src/features/team/TeamPlanner.tsx) sends the loaded revision and surfaces a rejected save.
