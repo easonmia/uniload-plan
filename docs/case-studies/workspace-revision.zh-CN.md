@@ -2,6 +2,8 @@
 
 [English](workspace-revision.md)
 
+[查看 44 秒左右同屏演示](workspace-revision-demo.mp4)。两个浏览器会话使用虚构数据，画面配有英文说明。
+
 两位计划员打开同一个虚构项目 `conflict-demo`。A 保存后，版本从 1 变成 2。B 的标签页还停在版本 1，提交后收到 HTTP 409。服务器仍保存 A 写入的 **Morning load**。
 
 1. [团队版双窗口演示](../../examples/team-revision-demo/README.md)提供启动、登录、保存和刷新核对步骤。测试账号和数据库都在本机临时生成。

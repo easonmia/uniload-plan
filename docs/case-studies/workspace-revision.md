@@ -2,6 +2,8 @@
 
 [简体中文](workspace-revision.zh-CN.md)
 
+[Watch the 44-second side-by-side demo](workspace-revision-demo.mp4). The two browser sessions use fictional data and English on-screen captions.
+
 Two planners open the fictional project `conflict-demo` at revision 1. Planner A changes the title to **Morning load** and saves. Planner B still has revision 1 and submits **Afternoon load**. An unconditional save would overwrite A's changes.
 
 | Action | Observed HTTP response | Stored result |
