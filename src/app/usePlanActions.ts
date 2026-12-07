@@ -161,6 +161,7 @@ export function usePlanActions({
             ? t(`${id} 已移到卸货区，请复查剩余载荷`)
             : t("已移到画面待装区"),
         );
+        return true;
       } catch (e) {
         say((e as Error).message);
       }

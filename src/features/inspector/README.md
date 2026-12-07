@@ -13,3 +13,6 @@
 名称、类型和数量置于明显位置；包装参数默认展开。木材可用共享TimberLayerEditor，启用后净宽/净高/总数派生并锁定独立输入；禁用后保留当下外尺寸，恢复独立编辑。SKU、订单归属、位置、垫木、实重和Note照常修改。包ID保持稳定。
 
 物理草稿由domain/patchCargoDraft更新。未变化的blur不改草稿/质量；实际改形清旧质量，重新输入实重时标记weightReconfirmed。Apply先校验profile，调用返回boolean的app动作，失败显示内联信息。手机抽屉内容独立滚动，末尾字段不能被固定容器截断。
+## Staging feedback
+
+**Move to staging yard** reveals and brings the 3D workspace into view after the move succeeds. Visible packages are focused in the yard. A blocked move leaves the inspector in place and shows the reason. The change remains undoable.
