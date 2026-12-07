@@ -311,7 +311,13 @@ export default function App({
       onNudge={nudge}
       onLoad={() => current && changeStatus(current.id, "loaded")}
       onUnload={() => current && changeStatus(current.id, "unloaded")}
-      onStage={() => current && changeStatus(current.id, "staged")}
+      onStage={() => {
+        if (!current || !changeStatus(current.id, "staged")) return;
+        setExplode(false);
+        setTab("cargo");
+        if (!current.hidden) setSceneFocus({ id: current.id });
+        requestAnimationFrame(openScene);
+      }}
       onDelete={deleteCargo}
       onSettle={() =>
         current && apply({ ...current, y: settleHeight(current, plan.cargo) })
