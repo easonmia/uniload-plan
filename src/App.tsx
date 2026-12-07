@@ -314,8 +314,9 @@ export default function App({
       onStage={() => {
         if (!current || !changeStatus(current.id, "staged")) return;
         setExplode(false);
+        setTab("cargo");
         if (!current.hidden) setSceneFocus({ id: current.id });
-        openScene();
+        requestAnimationFrame(openScene);
       }}
       onDelete={deleteCargo}
       onSettle={() =>
