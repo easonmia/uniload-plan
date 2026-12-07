@@ -1,0 +1,22 @@
+{
+  "name": "uniload-team-pilot",
+  "main": "./dist-cloudflare-worker/worker.js",
+  "compatibility_date": "2026-12-07",
+  "keep_vars": true,
+  "assets": {
+    "directory": "./dist-team",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*"]
+  },
+  "d1_databases": [{
+    "binding": "DB",
+    "database_name": "uniload-team-pilot",
+    "database_id": "301375cc-d75c-4fa4-91e8-cde3f52f89a8",
+    "migrations_dir": "cloudflare/migrations"
+  }],
+  "vars": {
+    "TEAM_DOMAIN": "https://patient-art-ed00.cloudflareaccess.com",
+    "POLICY_AUD": "879192fa56d349df6f4a8c4afc710117a692f84ed74dcd55b5f50cb0bae9062c"
+  }
+}
