@@ -7,6 +7,7 @@
     "dev": "vite --host 0.0.0.0",
     "build": "tsc -b && vite build",
     "build:team": "tsc -b && vite build --mode team --outDir dist-team && vite build --config vite.server.config.ts",
+    "build:cloudflare": "tsc -b && vite build --mode team --outDir dist-team && vite build --config vite.cloudflare.config.ts",
     "start:team": "node dist-server/main.js",
     "demo:team": "vite preview --config examples/team-revision-demo/vite.config.ts",
     "backup:team": "node dist-server/backup.js",

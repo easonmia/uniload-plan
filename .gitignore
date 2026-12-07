@@ -2,6 +2,9 @@ node_modules/
 dist/
 dist-team/
 dist-server/
+dist-cloudflare-worker/
+.wrangler/
+wrangler.jsonc
 *.tsbuildinfo
 output/
 career-private/
