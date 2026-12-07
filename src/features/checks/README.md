@@ -1,5 +1,9 @@
 # Checks：问题呈现
 
+手机使用导航上方的紧凑告警。长标题保留在「检查」详情内，关闭弹窗后检查项和角标仍可查阅。
+
+Mobile alerts sit just above the bottom navigation. Open **Review** for the full message or to revisit an issue after dismissing its popup.
+
 `ChecksPanel.tsx`显示domain评估结果并发选中货包意图。几何、支撑、估重和订单问题计算见`domain/geometry.ts`，不要在面板重写规则。
 
 无数据或待核验与错误分开显示；不能将几何可放解释为轴荷、承压、绑扎、吊装全部合格。隐藏货物仍参与规则检查。
