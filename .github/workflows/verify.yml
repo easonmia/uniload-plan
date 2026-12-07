@@ -20,6 +20,7 @@ jobs:
       - run: npm ci
       - run: npm run check
       - run: npm run build:team
+      - run: npm run build:cloudflare
 
   dotnet-sample:
     name: .NET workspace revision HTTP checks

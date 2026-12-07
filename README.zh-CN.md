@@ -8,7 +8,7 @@ UniLoad Plan 帮助建材配送计划员将订单整理为 3D 装车方案，并
 
 界面采用已确认的 UniLoad Plan 名称、U 形货箱标志及 UNIME 署名。页眉、司机端和打印清单共用 `src/components/Brand.tsx`，标志位于 `public/brand`。 [桌面效果](docs/screenshots/22-uniload-desktop.jpg) · [390 px 手机效果](docs/screenshots/23-uniload-mobile.jpg)
 
-[English](README.md) · **简体中文** · [客户入门教程](docs/tutorial/README.zh-CN.md) · [界面截图](#界面截图) · [仓库试点](docs/pilot/README.zh-CN.md) · [团队部署](deploy/README.zh-CN.md) · [文档目录](docs/README.md)
+[English](README.md) · **简体中文** · [客户入门教程](docs/tutorial/README.zh-CN.md) · [界面截图](#界面截图) · [仓库试点](docs/pilot/README.zh-CN.md) · [Node 团队部署](deploy/README.zh-CN.md) · [Cloudflare 团队试用](cloudflare/README.zh-CN.md) · [文档目录](docs/README.md)
 
 React / TypeScript / Three.js 建材货车装载工作台。默认英文，顶部可切中文。**2026-11 网页候选版**已串起订单导入、分包、装车配重、逐站卸货和司机清单。邀请制团队版另外提供公司工作区、计划员和司机权限。 [团队部署说明](deploy/README.zh-CN.md)
 
