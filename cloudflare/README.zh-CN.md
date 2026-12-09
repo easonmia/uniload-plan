@@ -8,7 +8,7 @@
 
 仓库根目录的 [`wrangler.pilot.jsonc`](../wrangler.pilot.jsonc) 是此 Cloudflare 账户**专用**配置，含 Worker 名、D1 ID、Access AUD 和团队域名等标识符，不含密钥或客户资料。其他账户应复制 `cloudflare/wrangler.example.jsonc` 并填写自己的值。人员名单必须作为 Cloudflare Secret `TEAM_ROSTER` 保存，禁止提交 Git。
 
-合并这份配置后，在 **uniload-team-pilot → Settings → Builds → Connect** 选择私有仓库 `easonmia/uniload-plan` 和生产分支 `main`；Build command 用 `npm run build:cloudflare`，Deploy command 用 `npx wrangler@4.171.0 deploy --config wrangler.pilot.jsonc`。先关闭 Preview builds，避免未审核分支自动生成预览。连接时指定**仅可部署此 Worker** 的受限 Build API token；不要使用权限不明的账户级默认 token。连接成功后核对首次构建、Access 拦截、`/api/session`，再用虚构订单做跨设备和权限测试。此步骤尚未完成。
+Cloudflare Workers Builds 目前只接受用户所有的构建令牌，因此账户令牌 `CI/CD token for uniload-team-pilot` 不会出现在 Git 连接框。改用[独立的 GitHub Actions 测试部署流程](../.github/workflows/deploy-team-pilot.yml)：推送到 `codex/cloudflare-team-deploy` 只运行测试和 Wrangler dry run；真正部署必须从该分支手动启动工作流，并先由令牌持有人把它存入私有仓库的 Actions Secret `CLOUDFLARE_PILOT_API_TOKEN`。令牌不得写入提交或聊天。部署和线上验证仍未完成。[Cloudflare 对构建令牌的限制](https://developers.cloudflare.com/workers/ci-cd/builds/configuration/#api-token)。
 
 ## 你的操作顺序
 

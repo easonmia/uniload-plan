@@ -8,7 +8,7 @@ The separate `uniload-team-pilot` Worker and D1 database exist. The `workspaces`
 
 The root [`wrangler.pilot.jsonc`](../wrangler.pilot.jsonc) is specific to this Cloudflare account. Its Worker name, D1 ID, Access audience, and team domain are identifiers, not credentials. Never commit a real `TEAM_ROSTER` or customer order. Other accounts should copy and fill `cloudflare/wrangler.example.jsonc` instead.
 
-After this configuration is merged, connect `easonmia/uniload-plan` on `main` in **uniload-team-pilot → Settings → Builds → Connect**. Set Build command to `npm run build:cloudflare` and Deploy command to `npx wrangler@4.171.0 deploy --config wrangler.pilot.jsonc`. Disable Preview builds initially. Use a scoped Build API token that can deploy **only this Worker**; do not rely on an account-wide default token of unclear scope. Verify the first build, Access gate, `/api/session`, and fictional orders across devices and roles. This has not yet been done.
+Cloudflare Workers Builds currently accepts user-owned build tokens, so the account-owned `CI/CD token for uniload-team-pilot` cannot be selected in its Git connection form. We will use [the separate GitHub Actions pilot workflow](../.github/workflows/deploy-team-pilot.yml) instead. A push to `codex/cloudflare-team-deploy` only tests and performs a Wrangler dry run; actual deployment requires a manual workflow run from that branch and the `CLOUDFLARE_PILOT_API_TOKEN` GitHub Actions secret. The token must be entered by its owner in the private repository settings, never in a commit or chat. This deployment and live verification have not yet been done. [Cloudflare's build token limitation](https://developers.cloudflare.com/workers/ci-cd/builds/configuration/#api-token).
 
 ## Before deployment
 
