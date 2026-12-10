@@ -2,13 +2,13 @@
 
 This is an isolated trial for the team app. It does not replace the public browser-local site. The Worker serves the team frontend and `/api/*` from one origin, uses D1 for shared workspaces, and requires a Cloudflare Access application protecting **all traffic** to this Worker. The API also verifies Access's signed JWT and maps its email to a private roster.
 
-## This account's pilot status (2026-12-08)
+## This account's pilot status (2026-12-10)
 
-The separate `uniload-team-pilot` Worker and D1 database exist. The `workspaces` and `manifests` tables, `DB` binding, and Access protection for production and preview URLs are configured. The Worker still serves Cloudflare's Hello World placeholder: **the team app has not been deployed or verified across devices**. The existing `uniload-plan` site is unaffected.
+The separate `uniload-team-pilot` Worker and D1 database exist. The `workspaces` and `manifests` tables, `DB` binding, and Access protection for production and preview URLs are configured. The team app was deployed by a manual GitHub Actions run. Both the original pilot member and an additional email signed in and reached the workspace. **Cross-device shared saves, concurrent conflict handling, driver permissions and data persistence are still unverified.** The existing `uniload-plan` site is unaffected. See the [deployment and member verification note](PILOT-VERIFICATION.md).
 
 The root [`wrangler.pilot.jsonc`](../wrangler.pilot.jsonc) is specific to this Cloudflare account. Its Worker name, D1 ID, Access audience, and team domain are identifiers, not credentials. Never commit a real `TEAM_ROSTER` or customer order. Other accounts should copy and fill `cloudflare/wrangler.example.jsonc` instead.
 
-Cloudflare Workers Builds currently accepts user-owned build tokens, so the account-owned `CI/CD token for uniload-team-pilot` cannot be selected in its Git connection form. We will use [the separate GitHub Actions pilot workflow](../.github/workflows/deploy-team-pilot.yml) instead. A push to `codex/cloudflare-team-deploy` only tests and performs a Wrangler dry run; actual deployment requires a manual workflow run from that branch and the `CLOUDFLARE_PILOT_API_TOKEN` GitHub Actions secret. The token must be entered by its owner in the private repository settings, never in a commit or chat. This deployment and live verification have not yet been done. [Cloudflare's build token limitation](https://developers.cloudflare.com/workers/ci-cd/builds/configuration/#api-token).
+Cloudflare Workers Builds currently accepts user-owned build tokens, so the account-owned `CI/CD token for uniload-team-pilot` cannot be selected in its Git connection form. We use [the separate GitHub Actions pilot workflow](../.github/workflows/deploy-team-pilot.yml) instead. A push to `codex/cloudflare-team-deploy` only tests and performs a Wrangler dry run; actual deployment requires a manual workflow run from that branch and the `CLOUDFLARE_PILOT_API_TOKEN` GitHub Actions secret. The first manual deployment succeeded. The token must be entered by its owner in the private repository settings, never in a commit or chat. [Cloudflare's build token limitation](https://developers.cloudflare.com/workers/ci-cd/builds/configuration/#api-token).
 
 ## Before deployment
 
