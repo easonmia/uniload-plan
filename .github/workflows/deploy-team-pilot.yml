@@ -1,0 +1,59 @@
+name: Verify and deploy isolated team pilot
+
+on:
+  push:
+    branches: [codex/cloudflare-team-deploy]
+    paths:
+      - .github/workflows/deploy-team-pilot.yml
+      - wrangler.pilot.jsonc
+      - cloudflare/**
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: uniload-team-pilot-deploy
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    name: Test pilot bundle and deployment target
+    if: github.repository == 'easonmia/uniload-plan' && github.ref == 'refs/heads/codex/cloudflare-team-deploy'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@48b55a011bda9f5d6aeb4c2d9c7362e8dae4041e # v6.4.0
+        with:
+          node-version-file: .nvmrc
+      - run: npm ci
+      - run: npm run check
+      - run: npm run build:cloudflare
+      - name: Validate isolated Worker configuration without deploying
+        run: npx --yes wrangler@4.171.0 deploy --config wrangler.pilot.jsonc --dry-run --outdir /tmp/uniload-pilot-dry-run
+
+  deploy:
+    name: Deploy only uniload-team-pilot
+    needs: verify
+    if: github.event_name == 'workflow_dispatch' && github.repository == 'easonmia/uniload-plan' && github.ref == 'refs/heads/codex/cloudflare-team-deploy'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      CLOUDFLARE_ACCOUNT_ID: 547900dc80ed8e496f7fa278475f3604
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_PILOT_API_TOKEN }}
+    steps:
+      - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@48b55a011bda9f5d6aeb4c2d9c7362e8dae4041e # v6.4.0
+        with:
+          node-version-file: .nvmrc
+      - name: Require the pilot-only Cloudflare token
+        run: test -n "$CLOUDFLARE_API_TOKEN"
+      - run: npm ci
+      - run: npm run build:cloudflare
+      - name: Deploy reviewed pilot bundle
+        run: npx --yes wrangler@4.171.0 deploy --config wrangler.pilot.jsonc
