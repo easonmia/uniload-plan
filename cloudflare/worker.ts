@@ -1,3 +1,4 @@
+import { billingSubscription, cancelSandboxSubscription, receiveSandboxWebhook, createSandboxCheckout, sandboxBillingEnabled, type SandboxBillingEnv } from "./billing";
 import { driverManifest, publicationIssue } from "../src/domain/driverManifest";
 import { parseWorkspace, serializeWorkspace, validateWorkspace } from "../src/features/projects/workspaceStorage";
 import { createD1TeamStore } from "./teamStore";
@@ -5,7 +6,7 @@ import type { D1Database } from "./teamStore";
 import { verifiedAccessEmail } from "./accessAuth";
 
 export type Member = { company: string; role: "planner" | "driver" };
-export interface Env {
+export interface Env extends SandboxBillingEnv {
   DB: D1Database;
   ASSETS: { fetch(request: Request): Promise<Response> };
   // Secret JSON keyed by lower-case Access email. Never commit a real roster.
@@ -70,14 +71,28 @@ export async function handleTeamRequest(request: Request, env: Env): Promise<Res
     return json({ error: "Endpoint not found." }, 404);
   }
   try {
+    if (path === "/api/billing/sandbox/webhook" && request.method === "POST") {
+      const status = await receiveSandboxWebhook(request, env, env.DB);
+      return json({ received: status === 200 }, status);
+    }
     const email = await verifiedAccessEmail(request, env);
     if (!email) throw new RequestError(401, "Authentication required.");
     const member = memberFor(env.TEAM_ROSTER, email);
     if (!member) throw new RequestError(403, "This account has no workspace access.");
     const { company, role } = member;
+    const billingOwner = role === "planner" && sandboxBillingEnabled(env, email);
+    const subscription = (billingOwner || env.STRIPE_TEST_ENFORCE_COMPANY === company && !path.startsWith("/api/billing/") && path !== "/api/session")
+      ? await billingSubscription(env.DB, company) : null;
+    const entitled = subscription && ["trialing", "active"].includes(subscription.status) &&
+      subscription.access_until > Date.now() / 1000;
+    if (path === "/api/billing/sandbox" && request.method === "GET")
+      return json({ enabled: billingOwner, subscription });
+    if (env.STRIPE_TEST_ENFORCE_COMPANY === company && !path.startsWith("/api/billing/") && path !== "/api/session" && !entitled)
+      throw new RequestError(402, "This team needs an active subscription.");
     const store = createD1TeamStore(env.DB);
     if (request.method === "GET") {
       if (path === "/api/session") return json(member);
+
       if (path === "/api/manifests") return json({ manifests: await store.manifests(company) });
       if (path === "/api/workspace" && role === "planner") {
         const current = await store.get(company);
@@ -86,6 +101,20 @@ export async function handleTeamRequest(request: Request, env: Env): Promise<Res
     }
     if (role !== "planner" || (request.method !== "GET" && request.headers.get("origin") !== new URL(request.url).origin))
       throw new RequestError(403, "This action is unavailable to this account or origin.");
+    if (path === "/api/billing/sandbox/checkout" && request.method === "POST") {
+      if (!billingOwner || !env.STRIPE_TEST_WEBHOOK_SECRET) throw new RequestError(403, "Sandbox billing is disabled.");
+      if (subscription && subscription.status !== "canceled")
+        throw new RequestError(409, "This team already has a subscription.");
+      const { cycle } = await requestBody(request);
+      if (cycle !== "monthly" && cycle !== "quarterly" && cycle !== "yearly")
+        throw new RequestError(400, "Choose a valid billing cycle.");
+      return json(await createSandboxCheckout(env, cycle, new URL(request.url).origin, company, email));
+    }
+    if (path === "/api/billing/sandbox/cancel" && request.method === "POST") {
+      if (!billingOwner || !subscription || !entitled)
+        throw new RequestError(403, "No active sandbox subscription to cancel.");
+      return json(await cancelSandboxSubscription(env, subscription.id));
+    }
     if (path === "/api/workspace" && request.method === "PUT") {
       const { workspace, revision: requested } = await requestBody(request);
       const revision = checkedRevision(requested);

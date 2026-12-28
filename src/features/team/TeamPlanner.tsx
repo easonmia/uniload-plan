@@ -1,3 +1,4 @@
+import { SandboxBilling } from "./SandboxBilling";
 import { CloudUpload } from "lucide-react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import App from "../../App";
@@ -98,6 +99,7 @@ export default function TeamPlanner({ company }: { company: string }) {
     <main className="team-entry">
       <section className="team-surface">
         <h1>{t("团队工作区")}</h1>
+        <SandboxBilling />
         {failure
           ? <><p role="alert">{t(failure)}</p><button type="button" className="primary" onClick={reload}>{t("重试连接")}</button></>
           : <p role="status">{t("正在打开团队工作区…")}</p>}
@@ -146,10 +148,10 @@ export default function TeamPlanner({ company }: { company: string }) {
         canRestore: revision > 1 && !busy && !dirty,
         onRestorePrevious: revert,
         saveButton: (
-          <button className="secondary team-save" type="button" disabled={busy || (!dirty && revision > 0)}
+          <><SandboxBilling /><button className="secondary team-save" type="button" disabled={busy || (!dirty && revision > 0)}
             onClick={() => { void save().catch(() => {}); }}>
             <CloudUpload size={16} />{t("保存到团队")}
-          </button>
+          </button></>
         ),
         onReload: reload,
         publication: <ManifestPublication key={active.id} projectId={active.id} saved={!dirty}

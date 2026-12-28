@@ -54,3 +54,15 @@ export function publishManifest(projectId: string, revision: number) {
 export function retractManifest(projectId: string, publishedAt: string) {
   return api("manifests", "DELETE", { projectId, publishedAt });
 }
+
+export function sandboxBillingStatus() {
+  return api<{ enabled: boolean; subscription: { status: string; access_until: number; cancel_pending: number } | null }>("billing/sandbox");
+}
+
+export function startSandboxCheckout(cycle: "monthly" | "quarterly" | "yearly") {
+  return api<{ url: string }>("billing/sandbox/checkout", "POST", { cycle });
+}
+
+export function cancelSandboxCheckout() {
+  return api<{ cancelPending: boolean }>("billing/sandbox/cancel", "POST", {});
+}
