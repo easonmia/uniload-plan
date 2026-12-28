@@ -110,10 +110,18 @@ type StripeSubscription = {
 export async function receiveSandboxWebhook(
   request: Request, env: SandboxBillingEnv, db: D1Database,
 ) {
-  if (!env.STRIPE_TEST_WEBHOOK_SECRET?.startsWith("whsec_") ||
-      !/^sk_test_[A-Za-z0-9]+$/.test(env.STRIPE_TEST_SECRET_KEY ?? "")) return 404;
+  const webhookSecret = env.STRIPE_TEST_WEBHOOK_SECRET;
+  const apiKey = env.STRIPE_TEST_SECRET_KEY;
+  const webhookConfiguration = !webhookSecret ? "missing"
+    : webhookSecret.startsWith("whsec_") ? "valid_prefix" : "invalid_prefix";
+  const apiConfiguration = !apiKey ? "missing"
+    : /^sk_test_[A-Za-z0-9]+$/.test(apiKey) ? "valid_format" : "invalid_format";
+  if (webhookConfiguration !== "valid_prefix" || apiConfiguration !== "valid_format") {
+    console.warn("Stripe sandbox webhook configuration rejected", { webhookConfiguration, apiConfiguration });
+    return 404;
+  }
   const raw = await request.text();
-  if (!await hasValidSignature(raw, request.headers.get("stripe-signature") ?? "", env.STRIPE_TEST_WEBHOOK_SECRET))
+  if (!await hasValidSignature(raw, request.headers.get("stripe-signature") ?? "", webhookSecret!))
     return 400;
   const event = JSON.parse(raw) as {
     type: string; livemode: boolean; created: number; data: { object: StripeSubscription };
