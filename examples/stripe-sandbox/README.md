@@ -62,3 +62,19 @@ must be implemented before using this for customer billing.
 The current sandbox limits billing to one designated planner. Repeated or
 concurrent Checkout sessions before the first webhook still require a
 company-level reservation before this is used for self-service billing.
+
+### Clock-backed Checkout rehearsal
+
+Create a new customer on a Stripe Sandbox test clock. Use the exact email of the
+designated planner in the disposable company. Set the customer's ID as
+`STRIPE_TEST_CLOCK_CUSTOMER` on the pilot Worker. This option applies only to
+`STRIPE_TEST_ENFORCE_COMPANY`. Checkout verifies the customer's email, sandbox
+mode, and clock before creating a session.
+
+An existing non-clock subscription remains separate. If it is the previous
+disposable rehearsal subscription, cancel that sandbox subscription immediately
+and confirm its webhook has recorded cancellation before starting Checkout on
+the clock customer. Confirm the new subscription actually belongs to the clock
+before advancing. Observe D1 and the workspace after the trial ends, after one
+renewal, after scheduling period-end cancellation, and after the next advance
+ends the subscription. Keep the test card and sandbox environment throughout.

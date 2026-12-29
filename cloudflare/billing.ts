@@ -4,6 +4,7 @@ export interface SandboxBillingEnv {
   STRIPE_TEST_SECRET_KEY?: string;
   STRIPE_TEST_WEBHOOK_SECRET?: string;
   STRIPE_TEST_ENFORCE_COMPANY?: string;
+  STRIPE_TEST_CLOCK_CUSTOMER?: string;
   STRIPE_TEST_BILLING_EMAIL?: string;
   STRIPE_TEST_MONTHLY_PRICE?: string;
   STRIPE_TEST_QUARTERLY_PRICE?: string;
@@ -39,6 +40,20 @@ export async function createSandboxCheckout(
     success_url: `${origin}/?billing=checkout-complete`,
     cancel_url: `${origin}/?billing=checkout-canceled`,
   });
+  const clockCustomer = env.STRIPE_TEST_CLOCK_CUSTOMER?.trim();
+  if (clockCustomer && env.STRIPE_TEST_ENFORCE_COMPANY === company) {
+    if (!/^cus_[A-Za-z0-9]+$/.test(clockCustomer)) throw new Error("Invalid sandbox customer ID.");
+    const response = await fetch(`https://api.stripe.com/v1/customers/${clockCustomer}`, {
+      headers: { Authorization: `Bearer ${env.STRIPE_TEST_SECRET_KEY}` },
+      signal: AbortSignal.timeout(12_000),
+    });
+    const customer = await response.json() as { livemode?: boolean; email?: string; test_clock?: string };
+    if (!response.ok || customer.livemode !== false || !customer.test_clock?.startsWith("clock_") ||
+        customer.email?.trim().toLowerCase() !== email)
+      throw new Error("Checkout requires a matching Stripe sandbox customer with a test clock.");
+    params.delete("customer_email");
+    params.set("customer", clockCustomer);
+  }
   const response = await fetch("https://api.stripe.com/v1/checkout/sessions", {
     method: "POST",
     headers: { Authorization: `Bearer ${env.STRIPE_TEST_SECRET_KEY}` },
