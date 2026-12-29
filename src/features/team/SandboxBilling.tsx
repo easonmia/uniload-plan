@@ -52,7 +52,7 @@ export function SandboxBilling() {
   return <section aria-label="Stripe sandbox subscriptions">
     <strong>Stripe sandbox · 7-day trial</strong>
     {subscription && <p role="status">Status: {subscription.status}
-      {(cancelPending || subscription.cancel_pending === 1) && " · Cancellation scheduled"}
+      {subscription.status !== "canceled" && (cancelPending || subscription.cancel_pending === 1) && " · Cancellation scheduled"}
     </p>}
     {(!subscription || subscription.status === "canceled") && cycles.map(cycle => <button key={cycle} type="button" className="secondary"
       disabled={pending} onClick={() => void checkout(cycle)}>{labels[cycle]}</button>)}

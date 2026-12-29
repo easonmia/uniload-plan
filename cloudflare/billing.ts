@@ -163,6 +163,6 @@ export async function receiveSandboxWebhook(
     WHERE excluded.event_created >= sandbox_subscriptions.event_created
       AND (sandbox_subscriptions.status != 'canceled' OR excluded.status = 'canceled')`)
     .bind(current.id, current.metadata.company, current.status, until ?? 0,
-      Number(current.cancel_at_period_end === true), event.created).run();
+      Number(current.status !== "canceled" && current.cancel_at_period_end === true), event.created).run();
   return 200;
 }
