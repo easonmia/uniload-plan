@@ -60,3 +60,13 @@
 - 发现未建立订阅时并发 Checkout 缺少幂等保护，已新增 sandbox_checkouts 表，原子选择每公司结账尝试，并传递 Stripe Idempotency-Key。并发重试使用同一键；尚有待完成的其他周期结账时返回 409。结账尝试有效期为 24 小时，上一订阅改变后允许新尝试。
 - 新增 4 项回归后，全套 115 项测试通过，Cloudflare 构建通过。最后补充结账代际字段后，Worker 专项 6 项测试再次通过。
 - 此修复需要先应用 0003_sandbox_checkouts.sql，再部署 Worker；本轮仅提交代码及笔记，线上修复和真实 Stripe 沙盒失败事件尚未验收。
+
+### 测试环境迁移与部署
+
+已在测试 D1 执行 0003 对应建表 SQL，并通过 PRAGMA table_info 验证 company、generation、cycle、attempt、expires_at 五个字段。通过控制台直接执行建表，未修改 D1 migrations 跟踪表。
+
+修复提交 7ca7947 的手动工作流第 13 次运行完成，测试任务与 Deploy only uniload-team-pilot 均成功。
+
+[部署记录](https://github.com/easonmia/uniload-plan/actions/runs/53113620795)
+
+Stripe 实际失败事件、恢复付款和重复 Checkout 的线上端到端验证仍待完成。当前不能将本地模拟回归视为这些线上验证的通过证据。
