@@ -108,7 +108,18 @@ export async function handleTeamRequest(request: Request, env: Env): Promise<Res
       const { cycle } = await requestBody(request);
       if (cycle !== "monthly" && cycle !== "quarterly" && cycle !== "yearly")
         throw new RequestError(400, "Choose a valid billing cycle.");
-      return json(await createSandboxCheckout(env, cycle, new URL(request.url).origin, company, email));
+      const now = Math.floor(Date.now() / 1000);
+      await env.DB.prepare(`INSERT INTO sandbox_checkouts (company, generation, cycle, attempt, expires_at)
+        VALUES (?, ?, ?, ?, ?)
+        ON CONFLICT(company) DO UPDATE SET generation = excluded.generation, cycle = excluded.cycle, attempt = excluded.attempt,
+          expires_at = excluded.expires_at
+        WHERE sandbox_checkouts.expires_at <= ? OR sandbox_checkouts.generation != excluded.generation`)
+        .bind(company, subscription?.id ?? "initial", cycle, crypto.randomUUID(), now + 86400, now).run();
+      const checkout = await env.DB.prepare("SELECT cycle, attempt FROM sandbox_checkouts WHERE company = ?")
+        .bind(company).first<{ cycle: string; attempt: string }>();
+      if (!checkout || checkout.cycle !== cycle)
+        throw new RequestError(409, "Finish the existing checkout before choosing another billing cycle.");
+      return json(await createSandboxCheckout(env, cycle, new URL(request.url).origin, company, email, checkout.attempt));
     }
     if (path === "/api/billing/sandbox/cancel" && request.method === "POST") {
       if (!billingOwner || !subscription || !entitled)

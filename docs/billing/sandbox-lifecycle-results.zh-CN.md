@@ -47,3 +47,16 @@
 7. 全部验收后，由项目负责人单独批准正式收款启用。本次仅整理测试记录。
 
 [Stripe 上线检查清单](https://docs.stripe.com/get-started/checklist/go-live) · [试用订阅文档](https://docs.stripe.com/billing/subscriptions/trials)
+
+## 异常与权限专项回归
+
+本节为本地 Worker API 自动化回归，使用签名 Access JWT、内存 SQLite 模拟 D1、模拟 Stripe API 响应及有效签名 webhook。没有向 Stripe 发起真实或沙盒扣款请求；Stripe 后台真实失败事件的端到端验证仍待执行。
+
+- 付款失败状态 past_due、unpaid、incomplete 均使受计费公司 planner 工作区与 driver 清单 API 返回 402。恢复 active 后重新开放。
+- 另一公司的工作区不受测试公司订阅状态影响；现有跨公司保存隔离与 driver 只读清单测试继续通过。
+- 非计费 planner、driver、另一公司 planner 无权开通或取消订阅，返回 403；非同源取消请求返回 403。
+- 已有有效订阅时重复 Checkout 返回 409。
+- 重复 webhook 保持单行记录；较旧更新无法覆盖 canceled 状态，cancel_pending 保持 0。
+- 发现未建立订阅时并发 Checkout 缺少幂等保护，已新增 sandbox_checkouts 表，原子选择每公司结账尝试，并传递 Stripe Idempotency-Key。并发重试使用同一键；尚有待完成的其他周期结账时返回 409。结账尝试有效期为 24 小时，上一订阅改变后允许新尝试。
+- 新增 4 项回归后，全套 115 项测试通过，Cloudflare 构建通过。最后补充结账代际字段后，Worker 专项 6 项测试再次通过。
+- 此修复需要先应用 0003_sandbox_checkouts.sql，再部署 Worker；本轮仅提交代码及笔记，线上修复和真实 Stripe 沙盒失败事件尚未验收。

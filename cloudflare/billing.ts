@@ -22,6 +22,7 @@ export function sandboxBillingEnabled(env: SandboxBillingEnv, email: string) {
 
 export async function createSandboxCheckout(
   env: SandboxBillingEnv, cycle: string, origin: string, company: string, email: string,
+  attempt?: string,
 ) {
   if (!sandboxBillingEnabled(env, email)) throw new Error("Sandbox billing is disabled.");
   const price = cycle === "monthly" ? env.STRIPE_TEST_MONTHLY_PRICE
@@ -56,7 +57,10 @@ export async function createSandboxCheckout(
   }
   const response = await fetch("https://api.stripe.com/v1/checkout/sessions", {
     method: "POST",
-    headers: { Authorization: `Bearer ${env.STRIPE_TEST_SECRET_KEY}` },
+    headers: {
+      Authorization: `Bearer ${env.STRIPE_TEST_SECRET_KEY}`,
+      ...(attempt && { "Idempotency-Key": attempt }),
+    },
     body: params,
     signal: AbortSignal.timeout(12_000),
   });
